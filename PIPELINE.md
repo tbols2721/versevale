@@ -243,3 +243,14 @@ artifact's changelog bytes; it does not rebuild the site.
 The [Brenton reader source/rights and reproduction guide](docs/brenton-import/reader.md) records exact archival pins, 104 compressed book assets, local source-only and actual runtime tests. Native packaging uses the existing .gz → identical .bin adapter, no new permission, dependency, secret or service. The [precache budget](docs/precache-budget.md) records the exact checked 1059 predecessor and the unique 1060 full-corpus 4 MiB incremental allowance; every other release retains the 1 MiB default. Normal independent PR artifact inspection, exact main gate, prior signer and signed upgrade checks remain mandatory.
 
 The iPhone job additionally runs an actual source-native Brenton UI gate on an installed, fresh iPhone simulator with standard XCTest. Both the ordinary unsigned simulator archive and the tested native app must contain the exact source marker and all 104 byte-identical Brenton assets. The separate simulator-local XCTest runner may use ad hoc signing only; the existing unsigned archive, Android signing keys and release steps are unchanged. A successful UI test, not merely compile or package presence, is required. The synthetic result bundle has two-day artifact retention; an absent/skipped/failed test fails the job. See the [reader's runtime evidence and benchmark method](docs/brenton-import/reader.md#native-iphone-runtime-acceptance). No physical iPhone claim.
+
+The hosted web `test` job has a 15-minute outer infrastructure timeout. In PR
+56 [run 53318125585, job 165120295079](https://github.com/tbols2721/mappaverbi/actions/runs/53318125585/job/165120295079), the former 10-minute limit
+ended the job after 602 seconds (15:32:52Z–15:42:54Z on 2027-01-02) with the
+final conclusion cancelled, even though every individual test, exact
+release-mode PR ZIP upload, identity check and cleanup step succeeded.
+The bound allows reasonable hosted-runner variance while still failing
+a hung job. All individual test deadlines, assertions, named required
+checks, permissions, dependency pins, exact artifact verification, release
+budget and signing/publishing gates remain unchanged. A cancelled job is
+not accepted as a successful required check.
