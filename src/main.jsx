@@ -34,10 +34,11 @@ const MeaningPanel=lazy(()=>import('./MeaningPanel.jsx'))
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
 const HistoricalArchive=lazy(()=>import('./HistoricalArchive.jsx'))
 const BookReader=lazy(()=>import('./BookReader.jsx'))
+const LxxReader=lazy(()=>import('./LxxReader.jsx'))
 const TanakhReader=lazy(()=>import('./TanakhReader.jsx'))
 
 
-const panels={tanakhReader:TanakhReader,bookReader:BookReader,meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={lxxReader:LxxReader,tanakhReader:TanakhReader,bookReader:BookReader,meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
@@ -84,7 +85,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const row=db.get(id)
 
   const panel=stack.at(-1)
-  const tanakhOpen=stack.some(item=>item.name==='tanakhReader')
+  const tanakhOpen=stack.some(item=>item.name==='tanakhReader'||item.name==='lxxReader')
   const researchRoot=stack.find(item=>item._researchRoot&&item.name==='study')
   const isResearch=mode==='research'
   const Panel=isResearch&&panel?._researchRoot?null:panels[panel?.name]
@@ -215,7 +216,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   },[s,update])
   useEffect(()=>{
     if (location.hash!==address) history.replaceState(null,'',address)
-    const title={book:'Book reading',learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
+    const title={septuagint:'Septuagint · Brenton',book:'Book reading',learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
     document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Mappa Verbi'
   },[address,row,lang])
   useEffect(()=>{

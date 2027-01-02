@@ -21,3 +21,8 @@ Acceptance uses the exact checked release-mode source SHA, without a measurement
 ```sh
 python3 -B .github/ci/precache_budget.py dist --source "$CHECKED_SOURCE_SHA" --base "$CHECKED_PREDECESSOR_SHA"
 ```
+
+
+## Release 1060: explicit full-source corpus intake
+
+The actual checked 1059 protected source 91fa26a73267f4dca2ca23c74ecc400354737157, [run 53277178661](https://github.com/tbols2721/mappaverbi/actions/runs/53277178661), artifact 18457053862, ZIP SHA-256 ce99b8b65ffb9ef209bfcc2f9ac41cece4a3bdf032409db013f3a0896e3dfbee, worker revision 66675a2578c9cfa8, declared 461/31,044,919 bytes, is the new exact pin. Its historical 1 MiB rule is not modified. Only the 1060 candidate may add up to 4,194,304 bytes, total 35,239,223 declared bytes; every other version defaults to 1,048,576. This deliberate exception covers both entire public-domain Brenton source-native collections (3,537,945 stored gzip bytes plus their compact lazy hashed metadata and reader). All existing completeness, exact source, gzip variant, parent, PR and main acceptance rules remain unchanged. The policy test asserts that exact 1060 cap and one-byte overflow, and rejects reusing it at 1061. No publication is implied until actual protected and signed checks succeed.

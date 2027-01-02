@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from precache_budget import measure, verify, validate_config, LIMIT
+from precache_budget import measure, verify, validate_config, LIMIT, release_limit
 
 SOURCE = "b" * 40
 BASE = "a" * 40
@@ -66,6 +66,31 @@ class PrecacheBudgetTests(unittest.TestCase):
                  + ", files=" + json.dumps(files) + ", integrity=" + json.dumps(integrity) + "\n")
         (self.root / "sw.js").write_bytes(first.encode() + body)
         return sum(map(len, blobs.values()))
+
+    def test_only_1060_may_use_explicit_corpus_intake_cap(self):
+        self.assertEqual(release_limit(1059), LIMIT)
+        self.assertEqual(release_limit(1060), 4194304)
+        self.assertEqual(release_limit(1061), LIMIT)
+        self.config["baseline"]["versionCode"] = 1059
+        self.config["candidateVersionCode"] = 1060
+        self.config["maximumIncreaseBytes"] = 4194304
+        self.assertEqual(validate_config(self.config), self.config["baseline"])
+        total = self.fixture(4194304 + 100)
+        path = self.root / "whats-new.json"
+        data = json.loads(path.read_text())
+        data.update(versionCode=1060, versionName="1.0.1060", current={"versionCode":1060})
+        path.write_text(json.dumps(data))
+        total = self.rewrite_manifest()
+        self.config["baseline"]["precacheBytes"] = total - 4194304
+        self.assertEqual(verify(self.root, SOURCE, BASE, self.config)["headroomBytes"], 0)
+        (self.root / "assets/a.js").write_bytes(b"x" * (4194304 + 101))
+        self.rewrite_manifest()
+        with self.assertRaisesRegex(ValueError, "exceeds reviewed"):
+            verify(self.root, SOURCE, BASE, self.config)
+        self.config["candidateVersionCode"] = 1061
+        self.config["baseline"]["versionCode"] = 1060
+        with self.assertRaises(ValueError):
+            validate_config(self.config)
 
     def test_exact_threshold_and_crossing(self):
         total = self.fixture(LIMIT + 100)

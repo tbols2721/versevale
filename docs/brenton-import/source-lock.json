@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "grcbrent",
+      "language": "grc",
+      "title": "Brenton Septuagint, Greek",
+      "publisherEditionYear": 1851,
+      "sourceRevision": "2026-12-19",
+      "rights": "Public Domain (publisher designation)",
+      "rightsUrl": "https://ebible.org/grcbrent/copyright.htm",
+      "sourceUrl": "https://ebible.org/Scriptures/grcbrent_usfx.zip",
+      "bytes": 1816985,
+      "sha256": "93f42cce7022fa014869c66044df0f32385a953a922916fa9a8dc2199c570f03",
+      "xmlSha256": "44d181af3646e98f3296ccc71a99d2b3ad4539e7407f87d0be84414b580f1efa",
+      "metadataSha256": "748ae27def11bee6541a8d4f109c8322061f41b51f02c7aba69ecaa743ab45ec",
+      "rightsSha256": "266c1969318a047f4d1755c441d00ca2bdc0ea8d2956aae0a9e947317f9cb059",
+      "rows": 28597
+    },
+    {
+      "id": "eng-Brenton",
+      "language": "eng",
+      "title": "Brenton English Septuagint",
+      "publisherEditionYear": 1851,
+      "sourceRevision": "2026-12-02",
+      "rights": "Public Domain (publisher designation)",
+      "rightsUrl": "https://ebible.org/eng-Brenton/copyright.htm",
+      "sourceUrl": "https://ebible.org/Scriptures/eng-Brenton_usfx.zip",
+      "bytes": 1528777,
+      "sha256": "051228c590cb2aaaeb2a16987c5427b99707017ae67904330c72f18ef1e4f4e9",
+      "xmlSha256": "ec038c5202efcf2d6fb6b298b08b9c57661de7beb2a2d2d20089a2271f31bf3c",
+      "metadataSha256": "c3b615fdb794a6dc6af2dbff0083e62d3d07c872f15b6ef54a5881bc57682f73",
+      "rightsSha256": "24f3af21d68caa088da0d463702a6f11dfea33fa57417b60ce47e5e58e6dbc1e",
+      "rows": 28616
+    }
+  ]
+}

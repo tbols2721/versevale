@@ -8,6 +8,7 @@ import { BookOpen, CalendarDays, Search, ScrollText, ChevronLeft, ChevronRight, 
 import { Sheet, useApp, Source, Row, Refs, Choice, Toggle } from './ui.jsx'
 import { versions, catholic, editionFor } from './scripture.js'
 import {nativeEditions} from './tanakhRoutes.js'
+import {lxxEditions} from './lxxRoutes.js'
 
 const canon='https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iv_the_canon_of_scripture.html'
 const readings='https://bible.usccb.org/daily-bible-reading'
@@ -22,6 +23,7 @@ function Bible() {
     <Row icon={BookOpen} title="Read a book" sub="Cover, optional introduction and page-by-page reading" onClick={()=>open('picker')}/>
     <Row icon={LibraryBig} title="Choose a passage" sub="Browse books, chapters and verses" onClick={()=>open('picker')}/>
     {nativeEditions.map(edition=><Row key={edition.id} icon={BookOpen} title={edition.label} sub="Read Torah, Prophets and Writings in native Jewish order" onClick={()=>open('tanakhReader',{tanakhEdition:edition.id})}/>)}
+    <Row icon={BookOpen} title="Septuagint · Brenton" sub="Ancient Greek and historical English native witnesses" onClick={()=>open('lxxReader',{lxxEditionId:'grcbrent'})}/>
     <Row icon={Languages} title="Bible editions" sub={versions[lang]} onClick={()=>open('version')}/>
     <Row icon={Search} title="Search Scripture" sub="Look up a reference, word or phrase" onClick={()=>open('search')}/>
     <Row icon={CalendarDays} title="Today & reading plans" sub="Daily readings, guided study and progress" onClick={()=>open('today')}/>
@@ -132,6 +134,7 @@ function Version() {
           end={k===lang?<Check/>:null} onClick={()=>go(target||db.rows[0],k)}/>
       })}</section>)}
     <section><h3>Jewish Bible · 24 traditional books</h3>{nativeEditions.map(edition=><Row key={edition.id} title={edition.label} sub="Independent native numbering · Torah, Prophets, Writings" onClick={()=>open('tanakhReader',{tanakhEdition:edition.id})}/>)}</section>
+    <section><h3>Septuagint · source-native editions</h3>{lxxEditions.map(edition=><Row key={edition.id} title={edition.label} sub="Independent native numbering · 52 source groups" onClick={()=>open('lxxReader',{lxxEditionId:edition.id})}/>)}</section>
     <p className="small">Book and verse divisions vary. Read the full chapter when comparing. These texts are for personal study. The CPDV is a private translation. No Church approval is claimed for this app.</p>
     <div className="actions"><button className="pill" onClick={()=>open('canon')}>Canon & numbering</button><Source href="https://bible.usccb.org/bible">NABRE online</Source></div>
     <div className="sources"><Source href="https://www.usccb.org/offices/new-american-bible/approved-translations-bible">USCCB editions</Source><Source href="./NOTICES.txt">Text credits</Source></div>

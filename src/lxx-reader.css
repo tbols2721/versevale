@@ -1,0 +1,27 @@
+.lxx-reader{display:grid;gap:1rem;min-width:0}
+.lxx-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.lxx-controls label:first-child{grid-column:1/-1}
+.lxx-controls label{display:grid;gap:.25rem;min-width:0}
+.lxx-controls select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--ink);background:var(--paper)}
+.lxx-navigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:center;gap:.45rem;position:static;inset:auto;transform:none;width:100%;background:var(--paper)!important;color:var(--ink);border:0;padding:0}
+.lxx-navigation button,.lxx-compare{min-height:48px;white-space:normal;font:inherit;padding:.45rem;overflow-wrap:anywhere;color:var(--ink);background:var(--paper)}
+.lxx-scripture,.lxx-comparison,.lxx-notes{min-width:0;overflow-wrap:anywhere}
+.lxx-panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.lxx-panes>article{min-width:0;padding:.8rem;border:1px solid var(--line);border-radius:.65rem}
+.lxx-line{display:grid;grid-template-columns:minmax(48px,auto) minmax(0,1fr);gap:.55rem;padding:.3rem .35rem;border-radius:.5rem;align-items:start}
+.lxx-line>button{min-width:48px;min-height:48px;background:transparent;color:inherit;border:1px solid transparent;border-radius:.35rem;font:inherit;cursor:pointer}
+.lxx-line.selected{background:var(--wash);outline:1px solid var(--line)}
+.lxx-line>button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.lxx-prose{font-family:Georgia,'Times New Roman',serif;font-size:calc(1.15rem * var(--lxx-size,1));line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;margin:.25rem 0}
+.lxx-title-segment{font-style:italic}
+.lxx-smallcaps{font-variant:small-caps}
+.lxx-supplied,.lxx-italic{font-style:italic}
+.lxx-notes{margin:.28rem 0;padding:.25rem .45rem;border:1px solid var(--line);border-radius:.45rem}
+.lxx-notes>summary{min-height:48px;cursor:pointer;display:flex;align-items:center;font-weight:600}
+.lxx-notes p{white-space:pre-wrap}
+.lxx-unavailable{font-style:italic}
+@media(max-width:620px){.lxx-controls,.lxx-panes{grid-template-columns:minmax(0,1fr)}.lxx-controls label:first-child{grid-column:auto}.lxx-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lxx-navigation strong{grid-column:1/-1;grid-row:1}}
+
+.lxx-controls select:focus-visible,.lxx-reader button:focus-visible,.lxx-reader summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+.lxx-reader button,.lxx-reader select,.lxx-reader summary{min-height:48px}

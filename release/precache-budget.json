@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "candidateVersionCode": 1059,
-  "maximumIncreaseBytes": 1048576,
+  "candidateVersionCode": 1060,
+  "maximumIncreaseBytes": 4194304,
   "baseline": {
-    "versionCode": 1058,
-    "source": "ff997e91289a610ffe84e34f0b664e6828b2d92b",
-    "checkedRunId": 53271217354,
-    "artifactId": 18454358986,
-    "artifactSha256": "f1939db0f567096278bed1450940679bc7bd5e6a9aecfac09054eb0c03d60736",
-    "workerRevision": "411acad62b938018",
-    "precacheFiles": 411,
-    "precacheBytes": 29996528
+    "versionCode": 1059,
+    "source": "91fa26a73267f4dca2ca23c74ecc400354737157",
+    "checkedRunId": 53277178661,
+    "artifactId": 18457053862,
+    "artifactSha256": "ce99b8b65ffb9ef209bfcc2f9ac41cece4a3bdf032409db013f3a0896e3dfbee",
+    "workerRevision": "66675a2578c9cfa8",
+    "precacheFiles": 461,
+    "precacheBytes": 31044919
   }
 }
