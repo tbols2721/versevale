@@ -4,7 +4,20 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1059 — Unpublished candidate
+## 1.0.1060 — Unpublished candidate
+
+Read the Brenton Septuagint
+
+- **Reading:** Open two complete source-native Brenton Septuagint Scripture collections offline, in ancient Greek and historical English. Each has 52 source groups.
+- **Sources:** Preserve exact native markers, supplied words and source notes. A note-only or missing marker is not a substituted verse.
+- **Study:** Choose deliberate same-coordinate comparison, not asserted translation equivalence. Your five-edition Bible, Jewish Bible and journal remain separate.
+
+## Unpublished build versions
+
+- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
+- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+
+## 1.0.1059 — 2027-01-02
 
 Study every verse of Genesis
 
@@ -12,10 +25,7 @@ Study every verse of Genesis
 - **Sources:** 7,656 exact Genesis references; nine edition gaps for KJV/WEB-only clauses. Named readings and variants stay distinct.
 - **Reading:** Open Genesis guides offline in Study and Research. Read, Book, Jewish Bible and journal stay unchanged.
 
-## Unpublished build versions
-
-- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
-- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1059) · [Source](https://github.com/tbols2721/mappaverbi/commit/91fa26a73267f4dca2ca23c74ecc400354737157)
 
 ## 1.0.1058 — 2027-01-02
 

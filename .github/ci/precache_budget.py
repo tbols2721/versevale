@@ -18,6 +18,9 @@ MAX_TOTAL = 256 * 1024 * 1024
 MAX_DECODED = 16 * 1024 * 1024
 MAX_WORKER = 2 * 1024 * 1024
 LIMIT = 1048576
+# One reviewed release-specific full-corpus intake; all other versions retain the default.
+def release_limit(version):
+    return 4194304 if type(version) is int and version == 1060 else LIMIT
 SHA = re.compile(r"[a-f0-9]{64}")
 COMMIT = re.compile(r"[a-f0-9]{40}")
 REVISION = re.compile(r"[a-f0-9]{16}")
@@ -142,7 +145,7 @@ def measure(root):
 def validate_config(config):
     need(exact_keys(config, ("schema", "candidateVersionCode", "maximumIncreaseBytes", "baseline"))
          and type(config["schema"]) is int and config["schema"] == 1
-         and type(config["maximumIncreaseBytes"]) is int and config["maximumIncreaseBytes"] == LIMIT,
+         and type(config["maximumIncreaseBytes"]) is int and config["maximumIncreaseBytes"] == release_limit(config["candidateVersionCode"]),
          "Invalid precache budget policy")
     baseline = config["baseline"]
     need(exact_keys(baseline, ("versionCode", "source", "checkedRunId", "artifactId",
@@ -178,12 +181,13 @@ def verify(root, source, predecessor, config):
          and changelog["current"]["versionCode"] == version,
          "Artifact is not the exact release-mode candidate version")
     delta = measured["precacheBytes"] - baseline["precacheBytes"]
+    limit = release_limit(version)
     report = {**measured, "versionCode": version, "baseline": baseline,
-              "increaseBytes": delta, "maximumIncreaseBytes": LIMIT,
-              "headroomBytes": LIMIT - delta}
+              "increaseBytes": delta, "maximumIncreaseBytes": limit,
+              "headroomBytes": limit - delta}
     # Emit the actual measured values even on a size failure.
     print(json.dumps(report, sort_keys=True), flush=True)
-    need(delta <= LIMIT, "Precache growth exceeds reviewed one-MiB budget")
+    need(delta <= limit, "Precache growth exceeds reviewed release-specific budget")
     return report
 
 

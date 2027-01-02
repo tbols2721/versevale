@@ -1,5 +1,6 @@
 import { courseById } from './guidedStudies.js'
 import { versions } from './scripture.js'
+import {parseLxxRoute,lxxAddress} from './lxxRoutes.js'
 import {parseTanakhRoute,tanakhAddress} from './tanakhRoutes.js'
 import {exactBookVerse} from './bookReading.js'
 import { profileHash, profilePath } from './people/index.js'
@@ -10,7 +11,7 @@ import {validDictionaryId} from './dictionary.js'
 import {validArchiveId,archiveSection} from './historicalArchiveRoutes.js'
 
 export function inPage(db,hash){
-  const native=parseTanakhRoute(hash);if(native)return native
+  const native=parseTanakhRoute(hash)||parseLxxRoute(hash);if(native)return native
   const [section,verse,edition,view,span]=hash.slice(1).split('/')
   if(section==='book'&&db.books.some(b=>b.code===verse)&&Object.hasOwn(versions,edition)){
     const anchor=view==='intro'||view==='cover'||exactBookVerse(db,verse,edition,view)?view:'cover'
@@ -45,8 +46,9 @@ export function inPage(db,hash){
   return profileHash(hash)||churchHash(hash)
 }
 export function addressFor(stack,id,lang){
-  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence','historicalArchive','dictionary','bookReader','tanakhReader'].includes(item.name))
+  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence','historicalArchive','dictionary','bookReader','tanakhReader','lxxReader'].includes(item.name))
   if(p?.name==='tanakhReader')return tanakhAddress(p)
+  if(p?.name==='lxxReader')return lxxAddress(p)
   if(p?.name==='bookReader')return '#book/'+p.bookCode+'/'+p.bookEdition+'/'+(p.bookAnchor||'cover')
   if(p?.name==='dictionary')return '#learn/dictionary'+(validDictionaryId(p.entityId)?'/'+p.entityId+(Object.hasOwn(versions,p.studyEdition)?'/'+p.studyEdition:''):'')
   if(p?.name==='historicalArchive')return '#learn/archive'+(validArchiveId(p.archiveId)?'/'+p.archiveId+'/'+archiveSection(p.archiveId,p.archivePart):'')

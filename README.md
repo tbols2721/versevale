@@ -272,3 +272,8 @@ The [editorial plan and coverage ledger](docs/verse-meaning-editorial-plan.md) r
 ## What’s new
 
 Open Settings → What's new to see offline notes for this build and recent verified Android releases. See the [repository changelog](CHANGELOG.md) and [release policy](release/README.md#version-matched-changelog).
+
+
+## Septuagint · Brenton
+
+Open **Bible → Bible editions → Septuagint · Brenton** to read the two historical, public-domain eBible Greek and English digital witnesses. Each has 52 source-native scripture groups, with independent numbering, exact suffixes, source notes and visible empty/note-only markers. Choose **Compare same native coordinate** deliberately: it is not semantic translation alignment. The core five editions and their Compare order, JPS 1917 and journal are unchanged. No modern critical edition, exhaustive commentary or verified crosswalk is asserted. Book text is loaded locally on demand, and all compressed books are included in the offline bundle. See the [Brenton edition sources, exact intake and reader limits](docs/brenton-import/reader.md).

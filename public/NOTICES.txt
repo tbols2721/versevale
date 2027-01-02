@@ -476,3 +476,19 @@ explicit, partial in coverage and never inferred from equal-looking numbers.
 Original selected context notes cite the named sources and do not represent
 complete or uniform Jewish commentary. Original JPS source attribution is
 retained; modern translation rights are not granted by this notice.
+
+SEPTUAGINT — HISTORICAL BRENTON DIGITAL NATIVE WITNESSES
+Sir Lancelot C. L. Brenton, historical Greek compilation and 1851 English
+translation, both designated public domain by eBible.org. Greek revision
+2026-12-19; English revision 2026-12-02. Not a modern critical edition or an
+assertion that every digital marker matches a particular printed page.
+Rights and text: https://ebible.org/grcbrent/copyright.htm
+https://ebible.org/eng-Brenton/copyright.htm
+Historical bibliography: https://ccat.sas.upenn.edu/ioscs/brenton/
+All 52 scripture groups and native chapter markers in each edition, 28,597
+Greek verse markers and 28,616 English markers (one note-only). The English
+paratext groups are not included. Preserved source text and inline notes,
+titles, supplied words, source-native identifiers and explicit unavailable
+coordinates. No asserted semantic alignment or automatic crosswalk to other
+Bible editions. Source locks, digital revision hashes and print-boundary
+limits: https://github.com/tbols2721/mappaverbi/tree/main/docs/brenton-import

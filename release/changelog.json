@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1059,
-    "title": "Study every verse of Genesis",
+    "versionCode": 1060,
+    "title": "Read the Brenton Septuagint",
     "changes": [
       {
-        "category": "Study",
-        "text": "Study 1,533 source-reviewed Genesis guides in 50 chapters. Every available native Pentateuch verse now has a guide, not exhaustive commentary."
+        "category": "Reading",
+        "text": "Open two complete source-native Brenton Septuagint Scripture collections offline, in ancient Greek and historical English. Each has 52 source groups."
       },
       {
         "category": "Sources",
-        "text": "7,656 exact Genesis references; nine edition gaps for KJV/WEB-only clauses. Named readings and variants stay distinct."
+        "text": "Preserve exact native markers, supplied words and source notes. A note-only or missing marker is not a substituted verse."
       },
       {
-        "category": "Reading",
-        "text": "Open Genesis guides offline in Study and Research. Read, Book, Jewish Bible and journal stay unchanged."
+        "category": "Study",
+        "text": "Choose deliberate same-coordinate comparison, not asserted translation equivalence. Your five-edition Bible, Jewish Bible and journal remain separate."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1059,
+      "source": "91fa26a73267f4dca2ca23c74ecc400354737157",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T09:30:58Z",
+      "title": "Study every verse of Genesis",
+      "changes": [
+        {
+          "category": "Study",
+          "text": "Study 1,533 source-reviewed Genesis guides in 50 chapters. Every available native Pentateuch verse now has a guide, not exhaustive commentary."
+        },
+        {
+          "category": "Sources",
+          "text": "7,656 exact Genesis references; nine edition gaps for KJV/WEB-only clauses. Named readings and variants stay distinct."
+        },
+        {
+          "category": "Reading",
+          "text": "Open Genesis guides offline in Study and Research. Read, Book, Jewish Bible and journal stay unchanged."
+        }
+      ]
+    },
     {
       "versionCode": 1058,
       "source": "ff997e91289a610ffe84e34f0b664e6828b2d92b",

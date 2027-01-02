@@ -108,6 +108,9 @@ jobs:
           app="$RUNNER_TEMP/mappaverbi-build/Build/Products/Debug-iphonesimulator/App.app"
           test -f "$app/public/text/0.bin"
           test -f "$app/public/study/patristic.bin"
+          # Every source-native Brenton book must reach the actual native bundle unchanged.
+          python3 -B tests/lxx_mobile_assets_test.py
+          python3 scripts/verify-lxx-mobile-assets.py "$app/public" "$GITHUB_SHA"
           # Explicitly validate every Mark lazy source shard reached the unsigned iPhone app.
           python3 -c 'import pathlib,re,sys; found=[int(m.group(1)) for p in pathlib.Path(sys.argv[1]).glob("mark*-*.js") if (m:=re.fullmatch(r"mark([0-9]+)-[^.]+[.]js",p.name)) and p.stat().st_size>0]; assert sorted(found)==list(range(1,17)), found' "$app/public/assets"
           # All 24 Luke source shards must be packaged; no network fallback.
@@ -118,6 +121,38 @@ jobs:
           python3 -c 'import json,sys; plugins=json.load(open(sys.argv[1]))["plugins"]; assert all(plugins[name]["disabled"] is True for name in ("CapacitorHttp","CapacitorCookies"))' "$app/capacitor.config.json"
           /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist" | grep -Fx io.github.tbols2721.mappaverbi
           ditto -c -k --keepParent "$app" "$RUNNER_TEMP/mappaverbi-iphone-simulator.zip"
+      - name: Run actual iPhone Septuagint reader UI acceptance
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          # Fresh simulator from an installed, available iPhone device type/runtime.
+          # No runtime downloads, personal device, Apple account or provisioning.
+          read -r device runtime < <(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; choices=[(tuple(map(int,k.rsplit("iOS-",1)[1].split("-"))),d["name"],d["deviceTypeIdentifier"],k) for k,values in ds.items() if "iOS-" in k for d in values if d["isAvailable"] and d["name"].startswith("iPhone")]; assert choices,"No installed available iPhone"; print(*max(choices)[2:])')
+          simulator=$(xcrun simctl create "MappaBrentonCI" "$device" "$runtime")
+          trap 'xcrun simctl shutdown "$simulator" >/dev/null 2>&1 || true; xcrun simctl delete "$simulator"' EXIT
+          xcrun simctl boot "$simulator"
+          xcrun simctl bootstatus "$simulator" -b
+          # Simulator-local ad hoc signing only for the XCTest runner. The
+          # separate existing distributable simulator archive remains unsigned.
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug \
+            -destination "platform=iOS Simulator,id=$simulator" -derivedDataPath "$RUNNER_TEMP/mappaverbi-ui-test" \
+            -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480 \
+            -resultBundlePath "$RUNNER_TEMP/mappaverbi-brenton.xcresult" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= test
+          tested_app="$RUNNER_TEMP/mappaverbi-ui-test/Build/Products/Debug-iphonesimulator/App.app"
+          python3 scripts/verify-lxx-mobile-assets.py "$tested_app/public" "$GITHUB_SHA"
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/mappaverbi-brenton.xcresult" > "$RUNNER_TEMP/mappaverbi-brenton-summary.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["passedTests"]==1 and r["failedTests"]==0 and r["skippedTests"]==0,r; print("Actual iPhone UI test passed:",r["passedTests"])' "$RUNNER_TEMP/mappaverbi-brenton-summary.json"
+      - name: Preserve synthetic iPhone UI test evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mappaverbi-brenton-iphone-ui-evidence
+          path: |
+            ${{ runner.temp }}/mappaverbi-brenton.xcresult
+            ${{ runner.temp }}/mappaverbi-brenton-summary.json
+          if-no-files-found: ignore
+          retention-days: 2
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: mappaverbi-iphone-simulator

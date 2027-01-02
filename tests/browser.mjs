@@ -1,3 +1,4 @@
+import {checkLxxReader} from './lxx-browser.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
@@ -537,6 +538,7 @@ try{
   await checkExodusMeaning(url,browser)
   await checkDeuteronomyMeaning(url,browser)
   await checkGenesisMeaning(url,browser)
+  await checkLxxReader(url,browser)
   if(!published)await checkReadingSize(browser,url)
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)
