@@ -219,7 +219,7 @@ jobs:
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK root missing}}"
           "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" --install 'build-tools;36.0.0'
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: ${{ needs.unsigned.outputs.artifact }}
           path: ${{ runner.temp }}/candidate
@@ -300,7 +300,7 @@ jobs:
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK root missing}}"
           "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" --install 'build-tools;36.0.0'
           echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         if: needs.gate.outputs.action == 'sign'
         with:
           name: ${{ needs.sign.outputs.artifact }}
