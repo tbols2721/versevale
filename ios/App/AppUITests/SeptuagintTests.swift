@@ -18,8 +18,21 @@ final class SeptuagintTests: XCTestCase {
 
     // Offscreen HTML dialog content may not yet be exposed by WebKit.
     // Bounded real scroll gestures, then exactly one hittable control.
+    private func retainFailureEvidence(_ web: XCUIElement, label: String) {
+        // Fresh simulator, only public bundled Scripture. Explicit bounded
+        // hierarchy and screenshot make an AX mismatch reproducible.
+        let hierarchy = XCTAttachment(string: String(web.debugDescription.prefix(20_000)))
+        hierarchy.name = "Failure accessibility hierarchy"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "Failure screen: " + label
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
     private func reveal(_ query: XCUIElementQuery, in scroller: XCUIElement,
-                        upward: Bool = true, attempts: Int = 10,
+                        label: String, upward: Bool = true, attempts: Int = 10,
                         file: StaticString = #filePath, line: UInt = #line) throws -> XCUIElement {
         for attempt in 0...attempts {
             let candidates = query.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
@@ -29,16 +42,20 @@ final class SeptuagintTests: XCTestCase {
                 if upward { scroller.swipeUp() } else { scroller.swipeDown() }
             }
         }
-        XCTFail("Expected control was not reachable after bounded scrolling", file: file, line: line)
+        retainFailureEvidence(scroller, label: label)
+        XCTFail("Expected control was not reachable after bounded scrolling: " + label, file: file, line: line)
         throw SmokeFailure.unreachable
     }
 
     private enum SmokeFailure: Error { case unreachable }
 
     private func tap(_ web: XCUIElement, _ label: String, row: Bool = false,
-                     upward: Bool = true, attempts: Int = 10) throws {
-        let button = try reveal(web.buttons.matching(row ? prefix(label) : exact(label)),
-                                in: web, upward: upward, attempts: attempts)
+                     toggle: Bool = false, upward: Bool = true, attempts: Int = 10) throws {
+        // Observed on the actual iOS 26.3 WebKit accessibility hierarchy:
+        // aria-pressed comparison is Switch, not an ordinary Button.
+        let query = toggle ? web.switches.matching(exact(label)) :
+            web.buttons.matching(row ? prefix(label) : exact(label))
+        let button = try reveal(query, in: web, label: label, upward: upward, attempts: attempts)
         XCTAssertTrue(button.isEnabled, label)
         button.tap()
     }
@@ -54,18 +71,21 @@ final class SeptuagintTests: XCTestCase {
                 if upward { web.swipeUp() } else { web.swipeDown() }
             }
         }
+        retainFailureEvidence(web, label: "source text")
         XCTFail("Expected visible source text missing: " + fragment)
         throw SmokeFailure.unreachable
     }
 
     private func select(_ app: XCUIApplication, web: XCUIElement, control: String,
                         option: String) throws {
-        // WebKit exposes a native select as a popup button or a button.
-        // Prefer the actual accessible control type and never inject a change.
+        // Actual iOS 26.3 WebKit exposes these named HTML selects as
+        // Other elements. Retain the standard popup/button representations
+        // for other installed runtimes, and never inject a change.
         var selectedControl = false
         for attempt in 0...10 {
             let predicate = exact(control)
-            let matches = (web.popUpButtons.matching(predicate).allElementsBoundByIndex
+            let matches = (web.otherElements.matching(predicate).allElementsBoundByIndex
+                + web.popUpButtons.matching(predicate).allElementsBoundByIndex
                 + web.buttons.matching(predicate).allElementsBoundByIndex)
                 .filter { $0.exists && $0.isHittable }
             XCTAssertLessThan(matches.count, 2, "Ambiguous native select: " + control)
@@ -77,6 +97,7 @@ final class SeptuagintTests: XCTestCase {
             }
             if attempt < 10 { web.swipeDown() }
         }
+        if !selectedControl { retainFailureEvidence(web, label: control) }
         XCTAssertTrue(selectedControl, "Native select is not reachable: " + control)
         // Different installed iOS runtimes expose the native option UI as a
         // picker wheel or a menu/list. Both paths choose the same exact option.
@@ -101,6 +122,7 @@ final class SeptuagintTests: XCTestCase {
                 if selected { break }
                 if attempt < 10 { app.swipeUp() }
             }
+            if !selected { retainFailureEvidence(web, label: control + " option") }
             XCTAssertTrue(selected, "Native select option unavailable: " + option)
         }
         let done = app.buttons.matching(exact("Done"))
@@ -127,10 +149,10 @@ final class SeptuagintTests: XCTestCase {
         let greekVerse = web.buttons.matching(exact("Select GEN.1.1 · " + greek)).firstMatch
         XCTAssertTrue(greekVerse.waitForExistence(timeout: 30))
         try text(web, contains: greekFirst)
-        try tap(web, "Compare same native coordinate", upward: false)
+        try tap(web, "Compare same native coordinate", toggle: true, upward: false)
         try text(web, contains: "Same coordinate · not verified equivalence")
         try text(web, contains: englishFirst)
-        try tap(web, "Close coordinate comparison", upward: false)
+        try tap(web, "Close coordinate comparison", toggle: true, upward: false)
         try tap(web, "Back", upward: false)
 
         try tap(web, english, row: true)
@@ -151,7 +173,7 @@ final class SeptuagintTests: XCTestCase {
         let noteVerse = web.buttons.matching(exact("Select PRO.30.1 · " + english)).firstMatch
         XCTAssertTrue(noteVerse.waitForExistence(timeout: 30))
         try text(web, contains: "Note-only source marker. No Scripture text at this coordinate.")
-        try tap(web, "Compare same native coordinate", upward: false)
+        try tap(web, "Compare same native coordinate", toggle: true, upward: false)
         try text(web, contains: "No source verse marker at this coordinate. No text substituted.")
         try tap(web, "Back", upward: false)
         try tap(web, "Back", upward: false)
